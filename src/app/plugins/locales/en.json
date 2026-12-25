@@ -3579,6 +3579,7 @@
       "screen": "Screen",
       "webcam": "Webcam",
       "taskDetail": "Task detail",
+      "viewFullComment": "View full comment",
       "taskPosition": "Task {current} of {total}",
       "previousTask": "Previous task",
       "nextTask": "Next task",

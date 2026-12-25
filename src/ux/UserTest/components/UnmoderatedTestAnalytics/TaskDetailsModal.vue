@@ -218,22 +218,15 @@
                 <div v-else class="text-grey-500 text-body-2">-</div>
               </template>
 
-              <template #item.taskObservations="{ item }">
-                <div
-                  v-if="item.completed && item.taskObservations"
-                  class="final-answer"
-                >
-                  <v-chip
-                    color="accent"
-                    variant="tonal"
-                    size="small"
-                    class="font-weight-bold"
-                  >
-                    {{ item.taskObservations }}
-                  </v-chip>
-                </div>
-                <div v-else class="text-grey-500 text-body-5">-</div>
-              </template>
+           <template #item.taskObservations="{ item }">
+             <div
+               v-if="item.completed && item.taskObservations"
+               class="final-answer observation-cell text-body-2 font-weight-medium"
+             >
+               {{ item.taskObservations }}
+             </div>
+             <div v-else class="text-grey-500 text-body-2">-</div>
+           </template>
             </v-data-table>
           </div>
         </div>
@@ -470,6 +463,13 @@ const formatDuration = (duration) => {
 .final-answer {
   display: flex;
   align-items: center;
+}
+.observation-cell {
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-width: 360px;
+  line-height: 1.5;
+  padding: 6px 0;
 }
 
 /* Data table customization */

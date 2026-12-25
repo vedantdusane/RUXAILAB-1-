@@ -579,6 +579,17 @@
                         <span class="table-preview text-grey-900">
                           {{ item.observationPreview }}
                         </span>
+                        <v-btn
+                          v-if="item.hasLongObservation"
+                          variant="text"
+                          size="x-small"
+                          color="primary"
+                          class="align-self-start px-0 text-none"
+                          prepend-icon="mdi-comment-text-outline"
+                          @click.stop="openObservationDialog(item)"
+                        >
+                          {{ $t('analytics.testDetails.viewFullComment') }}
+                        </v-btn>
                       </div>
                     </template>
 
@@ -664,6 +675,44 @@
         </v-card-text>
       </v-card>
     </v-dialog>
+        <v-dialog v-model="showObservationDialog" max-width="640">
+      <v-card v-if="selectedObservation">
+        <v-card-title
+          class="d-flex align-center justify-space-between pa-4 bg-primary text-white"
+        >
+          <div class="text-h6 text-truncate pr-2">
+          {{ `${selectedObservation.taskName} — ${$t('analytics.testDetails.observations')}` }}
+          </div>
+          <v-btn
+            icon="mdi-close"
+            variant="text"
+            color="white"
+            @click="showObservationDialog = false"
+          />
+        </v-card-title>
+        <v-card-text class="pa-5">
+          <div
+            v-if="dialogItem?.fullName"
+            class="text-caption text-grey-darken-1 mb-3"
+          >
+            {{ dialogItem.fullName }}
+          </div>
+          <div class="observation-full-text text-body-1 text-grey-900">
+            {{ selectedObservation.observationPreview }}
+          </div>
+        </v-card-text>
+        <v-card-actions class="px-5 pb-4">
+          <v-spacer />
+          <v-btn
+            color="primary"
+            variant="tonal"
+            @click="showObservationDialog = false"
+          >
+            {{ $t('buttons.close') }}
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 
     <TaskDetailsModal
       v-model="showTaskDetailsModal"
@@ -707,6 +756,13 @@ const taskAnswers = ref([])
 const showTaskDetailsModal = ref(false)
 const selectedUserSession = ref(null)
 const showSessionAnalyticsDialog = ref(false)
+const showObservationDialog = ref(false)
+const selectedObservation = ref(null)
+
+const openObservationDialog = (item) => {
+  selectedObservation.value = item
+  showObservationDialog.value = true
+}
 
 // Búsqueda por nombre / email
 const searchTerm = ref('')
@@ -983,6 +1039,12 @@ const taskSummaryRows = computed(() => {
       answerPreview: getTaskAnswerPreview(taskAnswer, taskDefinition),
       observationPreview: observationText,
       hasObservations: observationText !== '-',
+
+      hasLongObservation:
+
+      observationText !== '-' &&
+      (observationText.length > 25 || observationText.includes('\n')),
+
       tipPressCount,
       hasTipAvailable,
       tipUsage:
@@ -1447,6 +1509,13 @@ watch(
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+.observation-full-text {
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 60vh;
+  overflow-y: auto;
+  line-height: 1.6;
 }
 
 .recording-chip-wrap {
